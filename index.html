@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Henry Aung — Telecom Strategy & PMO Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:        #16213e;
+      --ink-mid:    #3d4f6e;
+      --ink-soft:   #7385a0;
+      --ink-faint:  #b0bccc;
+      --rule:       #e4eaf2;
+      --rule-light: #f0f4f9;
+      --bg:         #f7f9fc;
+      --white:      #ffffff;
+      --teal:       #0d7377;
+      --teal-lt:    #e0f4f4;
+      --teal-mid:   #0a5f63;
+      --gold:       #c9902a;
+      --gold-lt:    #fdf3e3;
+      --sky:        #2563eb;
+      --sky-lt:     #eff6ff;
+      --sage:       #4a7c59;
+      --sage-lt:    #edf5ef;
+
+      --nav-h: 64px;
+      --max:   1080px;
+      --side:  2.5rem;
+
+      --text-xs:   0.72rem;
+      --text-sm:   0.85rem;
+      --text-base: 0.975rem;
+      --text-md:   1.05rem;
+      --text-lg:   1.2rem;
+      --text-xl:   1.45rem;
+      --text-2xl:  1.85rem;
+      --text-3xl:  2.4rem;
+      --text-4xl:  3.2rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      font-size: var(--text-base);
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 10px; }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    .nav {
+      position: fixed; inset: 0 0 auto;
+      z-index: 500;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center;
+      padding: 0 var(--side);
+      gap: 1rem;
+      transition: box-shadow .3s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 20px rgba(22,33,62,.07); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--ink); letter-spacing: -.01em;
+      text-decoration: none; margin-right: auto;
+    }
+    .nav-logo span { color: var(--teal); font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: .1rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: var(--text-sm); font-weight: 500;
+      color: var(--ink-soft); text-decoration: none;
+      padding: .38rem .9rem; border-radius: 7px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { background: var(--bg); color: var(--ink); }
+
+    .nav-cta {
+      font-size: var(--text-sm); font-weight: 600;
+      background: var(--teal); color: var(--white);
+      padding: .45rem 1.2rem; border-radius: 100px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+    .nav-hamburger {
+      display: none; flex-direction: column;
+      justify-content: center; gap: 5px;
+      width: 36px; height: 36px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px;
+    }
+    .nav-hamburger span {
+      display: block; height: 2px; width: 100%;
+      background: var(--ink); border-radius: 2px;
+      transition: transform .25s, opacity .25s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed;
+      top: var(--nav-h); left: 0; right: 0; z-index: 490;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 1.25rem var(--side) 1.5rem;
+      flex-direction: column; gap: .3rem;
+      box-shadow: 0 8px 24px rgba(22,33,62,.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: var(--text-md); font-weight: 500;
+      color: var(--ink-mid); text-decoration: none;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .m-cta {
+      margin-top: .75rem; background: var(--teal);
+      color: var(--white); text-align: center;
+      padding: .75rem; border-radius: 8px;
+      font-weight: 600; border-bottom: none;
+    }
+
+    /* ─────────────────────────────────────────
+       SHARED
+    ───────────────────────────────────────── */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--side); }
+
+    .section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section.alt { background: var(--white); }
+
+    .sec-label {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: .4rem;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--ink); letter-spacing: -.01em;
+      margin-bottom: .6rem;
+    }
+    .sec-title em { font-style: italic; color: var(--teal); }
+    .sec-sub {
+      font-size: var(--text-base); color: var(--ink-soft);
+      line-height: 1.75; max-width: 560px;
+    }
+    .sec-head { margin-bottom: 2.75rem; }
+
+    .sec-num-row {
+      display: flex; align-items: flex-start; gap: 2rem;
+      margin-bottom: 2.75rem;
+    }
+    .sec-num {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .14em; color: var(--ink-faint);
+      text-transform: uppercase; padding-top: .25rem;
+      flex-shrink: 0;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .07s; }
+    .d2 { transition-delay: .14s; }
+    .d3 { transition-delay: .21s; }
+    .d4 { transition-delay: .28s; }
+    .d5 { transition-delay: .35s; }
+
+    /* Tag */
+    .tag {
+      display: inline-flex; align-items: center;
+      font-size: var(--text-xs); font-weight: 600;
+      letter-spacing: .09em; text-transform: uppercase;
+      border-radius: 100px; padding: .28rem .8rem;
+    }
+    .tag.teal  { background: var(--teal-lt); color: var(--teal); }
+    .tag.gold  { background: var(--gold-lt); color: var(--gold); }
+    .tag.sky   { background: var(--sky-lt);  color: var(--sky);  }
+    .tag.sage  { background: var(--sage-lt); color: var(--sage); }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      padding-top: var(--nav-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-inner {
+      max-width: var(--max); margin: 0 auto;
+      padding: 5rem var(--side) 0;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 4rem; align-items: end;
+    }
+    .hero-eyebrow {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.1rem;
+      opacity: 0; animation: up .5s .1s ease forwards;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      font-weight: 700; line-height: 1.04;
+      color: var(--ink); letter-spacing: -.025em;
+      margin-bottom: .5rem;
+      opacity: 0; animation: up .5s .2s ease forwards;
+    }
+    .hero-name em { font-style: italic; color: var(--teal); }
+    .hero-role {
+      font-size: var(--text-md); font-weight: 300;
+      color: var(--ink-mid); line-height: 1.6;
+      margin-bottom: 1.8rem;
+      opacity: 0; animation: up .5s .3s ease forwards;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: .45rem;
+      margin-bottom: 2.2rem;
+      opacity: 0; animation: up .5s .4s ease forwards;
+    }
+    .hero-btns {
+      display: flex; gap: .8rem; flex-wrap: wrap;
+      opacity: 0; animation: up .5s .5s ease forwards;
+    }
+    .btn {
+      font-size: var(--text-sm); font-weight: 600;
+      padding: .65rem 1.55rem; border-radius: 8px;
+      text-decoration: none; letter-spacing: .02em;
+      transition: transform .15s, opacity .15s, background .2s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark  { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--ink-mid); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--rule); }
+    .btn-ghost:hover { border-color: var(--ink-soft); }
+
+    /* Hero right: stat cards */
+    .hero-cards {
+      align-self: stretch;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: 0;
+      opacity: 0; animation: up .6s .35s ease forwards;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .7rem;
+    }
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--rule);
+      border-radius: 12px; padding: 1.3rem 1.4rem;
+      transition: box-shadow .25s;
+    }
+    .stat-card:hover { box-shadow: 0 6px 22px rgba(22,33,62,.08); }
+    .stat-card.dark {
+      grid-column: span 2;
+      background: var(--ink); border-color: var(--ink);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem; font-weight: 700;
+      color: var(--ink); line-height: 1;
+    }
+    .stat-num sup { font-size: .95rem; color: var(--teal); }
+    .stat-card.dark .stat-num { color: var(--white); }
+    .stat-card.dark .stat-num sup { color: #4dd0c4; }
+    .stat-lbl {
+      font-size: var(--text-xs); font-weight: 600;
+      letter-spacing: .09em; text-transform: uppercase;
+      color: var(--ink-faint); margin-top: .3rem;
+      line-height: 1.4;
+    }
+    .stat-card.dark .stat-lbl { color: rgba(255,255,255,.4); }
+
+    /* Hero strip */
+    .hero-strip {
+      background: var(--teal); margin-top: 3.5rem;
+      padding: .85rem var(--side);
+      display: flex; align-items: center;
+      gap: 2rem; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hero-strip::-webkit-scrollbar { display: none; }
+    .strip-item {
+      font-size: var(--text-xs); font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); white-space: nowrap;
+    }
+    .strip-sep { color: rgba(255,255,255,.25); flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 300px; gap: 4rem;
+    }
+    .about-copy p {
+      font-size: var(--text-md); line-height: 1.85;
+      color: var(--ink-mid); margin-bottom: 1.1rem;
+    }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--ink); font-weight: 600; }
+
+    .about-side {}
+    .info-card {
+      background: var(--bg); border: 1px solid var(--rule);
+      border-radius: 12px; padding: 1.4rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .info-card:last-child { margin-bottom: 0; }
+    .info-card-title {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: .9rem;
+    }
+    .contact-row {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: var(--text-sm); color: var(--ink-mid);
+      text-decoration: none; margin-bottom: .6rem;
+      transition: color .2s;
+    }
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-row:hover { color: var(--teal); }
+    .c-icon {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: var(--white); border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; flex-shrink: 0;
+    }
+
+    /* Dark qual card */
+    .qual-card {
+      background: var(--ink); border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+    }
+    .qual-card-title {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.3); margin-bottom: .9rem;
+    }
+    .qual-row {
+      display: flex; align-items: flex-start; gap: .65rem;
+      margin-bottom: .7rem;
+    }
+    .qual-row:last-child { margin-bottom: 0; }
+    .qdot {
+      width: 7px; height: 7px; border-radius: 50%;
+      margin-top: .45rem; flex-shrink: 0;
+    }
+    .qdot.t { background: #4dd0c4; }
+    .qdot.s { background: #60a5fa; }
+    .qdot.g { background: #fbbf24; }
+    .qname {
+      font-size: var(--text-sm); font-weight: 500;
+      color: rgba(255,255,255,.85); line-height: 1.4;
+    }
+    .qsub {
+      display: block; font-size: var(--text-xs);
+      color: rgba(255,255,255,.35); margin-top: .05rem;
+    }
+
+    /* ─────────────────────────────────────────
+       EXPERIENCE
+    ───────────────────────────────────────── */
+    .exp-list { display: flex; flex-direction: column; }
+
+    .exp-item {
+      display: grid; grid-template-columns: 190px 1fr;
+      gap: 2.5rem; padding: 2.5rem 0;
+      border-top: 1px solid var(--rule);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .exp-item:last-child { border-bottom: 1px solid var(--rule); }
+    .exp-item.in { opacity: 1; transform: none; }
+
+    .exp-meta { padding-top: .1rem; }
+    .exp-period {
+      font-size: var(--text-sm); font-weight: 600;
+      color: var(--ink); line-height: 1.5;
+    }
+    .exp-co {
+      font-size: var(--text-sm); font-weight: 500;
+      color: var(--teal); margin-top: .15rem;
+    }
+    .exp-loc {
+      font-size: var(--text-xs); color: var(--ink-faint);
+      margin-top: .1rem;
+    }
+    .exp-type-pill {
+      display: inline-block; margin-top: .5rem;
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase;
+      padding: .2rem .6rem; border-radius: 100px;
+    }
+
+    .exp-body {}
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--text-xl); font-weight: 700;
+      color: var(--ink); line-height: 1.2;
+      margin-bottom: .9rem;
+    }
+    .exp-sub {
+      font-size: var(--text-sm); font-weight: 400;
+      color: var(--ink-soft); font-family: 'Sora', sans-serif;
+    }
+
+    .exp-points {
+      list-style: none; display: flex;
+      flex-direction: column; gap: .55rem;
+      margin-bottom: 1rem;
+    }
+    .exp-points li {
+      font-size: var(--text-base); line-height: 1.75;
+      color: var(--ink-mid); padding-left: 1.15rem;
+      position: relative;
+    }
+    .exp-points li::before {
+      content: ''; position: absolute;
+      left: 0; top: .68em;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--teal);
+    }
+    .exp-points li strong { color: var(--ink); font-weight: 600; }
+
+    .award-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .aw-chip {
+      font-size: .68rem; font-weight: 600;
+      padding: .22rem .7rem; border-radius: 100px;
+      background: var(--gold-lt); color: var(--gold);
+      border: 1px solid #f5d99a;
+    }
+
+    /* Additional experience subsection */
+    .additional-sub {
+      margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 2px dashed var(--rule);
+    }
+    .additional-label {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1.75rem;
+    }
+    .additional-label-text {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .additional-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--rule);
+    }
+    .add-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem;
+    }
+    .add-card {
+      background: var(--bg); border: 1px solid var(--rule);
+      border-radius: 12px; padding: 1.4rem 1.5rem;
+      transition: box-shadow .25s;
+    }
+    .add-card:hover { box-shadow: 0 4px 18px rgba(22,33,62,.07); }
+    .add-card-period {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .08em; color: var(--ink-faint);
+      text-transform: uppercase; margin-bottom: .5rem;
+    }
+    .add-card-role {
+      font-size: var(--text-md); font-weight: 600;
+      color: var(--ink); margin-bottom: .2rem;
+    }
+    .add-card-co {
+      font-size: var(--text-sm); color: var(--teal);
+      font-weight: 500; margin-bottom: .75rem;
+    }
+    .add-card-desc {
+      font-size: var(--text-sm); color: var(--ink-mid);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────
+       EDUCATION  —  Timeline style
+    ───────────────────────────────────────── */
+    .edu-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3.5rem;
+    }
+
+    /* Degree cards (left column) */
+    .edu-degree-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .edu-card {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 12px; padding: 1.4rem 1.5rem;
+      display: flex; gap: 1.1rem; align-items: flex-start;
+      transition: box-shadow .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .edu-card::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      border-radius: 3px 0 0 3px;
+      background: var(--teal);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .3s;
+    }
+    .edu-card:hover { box-shadow: 0 6px 24px rgba(22,33,62,.08); transform: translateX(4px); }
+    .edu-card:hover::before { transform: scaleY(1); }
+    .edu-icon { font-size: 1.4rem; flex-shrink: 0; padding-top: .1rem; }
+    .edu-degree {
+      font-size: var(--text-base); font-weight: 600;
+      color: var(--ink); line-height: 1.35; margin-bottom: .2rem;
+    }
+    .edu-inst {
+      font-size: var(--text-sm); color: var(--ink-soft); margin-bottom: .4rem;
+    }
+    .edu-year {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .08em; color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    /* Cert cards (right column) */
+    .cert-col-title {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 1.1rem;
+    }
+    .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+    .cert-card {
+      display: flex; gap: 1rem; align-items: center;
+      background: var(--bg); border: 1px solid var(--rule);
+      border-radius: 10px; padding: 1.1rem 1.3rem;
+      transition: box-shadow .25s;
+    }
+    .cert-card:hover { box-shadow: 0 4px 16px rgba(22,33,62,.06); }
+    .cert-badge {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .cert-badge.gold-bg { background: var(--gold-lt); }
+    .cert-badge.teal-bg { background: var(--teal-lt); }
+    .cert-name {
+      font-size: var(--text-sm); font-weight: 600;
+      color: var(--ink); line-height: 1.35; margin-bottom: .15rem;
+    }
+    .cert-issuer {
+      font-size: var(--text-xs); color: var(--ink-soft);
+    }
+    .cert-year {
+      margin-left: auto; flex-shrink: 0;
+      font-size: var(--text-xs); font-weight: 700;
+      color: var(--teal); letter-spacing: .06em;
+    }
+
+    /* ─────────────────────────────────────────
+       SKILLS  — no bars, rich tags + matrix
+    ───────────────────────────────────────── */
+    .skills-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    }
+    .skill-group { margin-bottom: 2rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .sg-name {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: .7rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .sg-name::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .pill {
+      font-size: var(--text-sm); font-weight: 500;
+      padding: .35rem .9rem; border-radius: 8px;
+      background: var(--white); border: 1.5px solid var(--rule);
+      color: var(--ink-mid);
+      transition: background .2s, border-color .2s, color .2s, transform .15s;
+      cursor: default;
+    }
+    .pill:hover {
+      background: var(--teal-lt); border-color: var(--teal);
+      color: var(--teal); transform: translateY(-2px);
+    }
+
+    /* Expertise matrix — right column */
+    .matrix-title {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 1.25rem;
+    }
+    .matrix-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .8rem;
+    }
+    .matrix-cell {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 10px; padding: 1.1rem 1.2rem;
+      transition: box-shadow .25s, transform .2s;
+    }
+    .matrix-cell:hover { box-shadow: 0 4px 16px rgba(22,33,62,.07); transform: translateY(-2px); }
+    .mc-icon { font-size: 1.1rem; margin-bottom: .5rem; }
+    .mc-label {
+      font-size: var(--text-sm); font-weight: 600;
+      color: var(--ink); line-height: 1.3;
+    }
+    .mc-desc {
+      font-size: var(--text-xs); color: var(--ink-soft);
+      margin-top: .2rem; line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────
+       AWARDS
+    ───────────────────────────────────────── */
+    .awards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem;
+    }
+    .award-card {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 12px; padding: 1.5rem;
+      position: relative; overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .award-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+    .award-card:hover { box-shadow: 0 8px 26px rgba(22,33,62,.08); transform: translateY(-3px); }
+    .aw-year {
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .6rem;
+    }
+    .aw-title {
+      font-size: var(--text-base); font-weight: 600;
+      color: var(--ink); line-height: 1.45; margin-bottom: .35rem;
+    }
+    .aw-org {
+      font-size: var(--text-xs); color: var(--ink-faint);
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: var(--ink); padding: 2.5rem var(--side);
+    }
+    .footer-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .f-name {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--text-lg); font-weight: 700;
+      color: rgba(255,255,255,.8);
+    }
+    .f-creds {
+      font-size: var(--text-xs); color: rgba(255,255,255,.35);
+      letter-spacing: .06em;
+    }
+    .f-note {
+      font-size: var(--text-xs); color: rgba(255,255,255,.3);
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes up {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+
+    /* Tablet ≤ 960px */
+    @media (max-width: 960px) {
+      :root { --side: 2rem; }
+
+      .hero-inner { grid-template-columns: 1fr; padding-bottom: 3rem; }
+      .hero-cards { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-side {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      }
+
+      .edu-layout { grid-template-columns: 1fr; gap: 2rem; }
+
+      .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .awards-grid { grid-template-columns: 1fr 1fr; }
+
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .matrix-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Mobile ≤ 600px */
+    @media (max-width: 600px) {
+      :root { --side: 1.25rem; }
+
+      .section { padding: 3.5rem 0; }
+
+      .hero-inner { padding: 3.5rem var(--side) 0; }
+      .hero-name { font-size: 2.6rem; }
+
+      .exp-item { grid-template-columns: 1fr; gap: .5rem; }
+      .exp-meta { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: baseline; }
+      .exp-period { font-size: var(--text-sm); }
+
+      .add-grid { grid-template-columns: 1fr; }
+
+      .about-side { grid-template-columns: 1fr; }
+
+      .awards-grid { grid-template-columns: 1fr; }
+
+      .matrix-grid { grid-template-columns: 1fr; }
+
+      .sec-num-row { gap: 1rem; }
+      .sec-num { display: none; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: .5rem; }
+
+      .hero-btns { flex-direction: column; }
+      .btn { text-align: center; }
+
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav" id="topnav">
+  <a class="nav-logo" href="#">Henry <span>Aung</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+  <a class="nav-cta" href="#about">Get in Touch</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about"      onclick="closeMenu()">About</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#education"  onclick="closeMenu()">Education</a>
+  <a href="#skills"     onclick="closeMenu()">Skills</a>
+  <a href="#awards"     onclick="closeMenu()">Awards</a>
+  <a href="#about" class="m-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Network &amp; Telecom Strategy · PMO Leadership · Dublin, Ireland</div>
+      <h1 class="hero-name">Ye Yint Aung<br/><em>Henry</em></h1>
+      <p class="hero-role">Senior Telecom Strategy &amp; Programme Management Professional<br/>with 11+ years across multinational environments</p>
+      <div class="hero-tags">
+        <span class="tag teal">PMP® Certified</span>
+        <span class="tag sky">MSc Management — NCI</span>
+        <span class="tag gold">MBA — Northampton</span>
+        <span class="tag sage">Huawei Technologies · APAC</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-dark"  href="#experience">View Experience</a>
+        <a class="btn btn-ghost" href="#about">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-cards">
+      <div class="stat-grid">
+        <div class="stat-card dark">
+          <div class="stat-num"><span class="counter" data-target="11">0</span><sup>+ yrs</sup></div>
+          <div class="stat-lbl">Delivering complex telecom programmes internationally</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$<span class="counter" data-target="100">0</span><sup>M</sup></div>
+          <div class="stat-lbl">Programme value managed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="8">0</span><sup>+</sup></div>
+          <div class="stat-lbl">Industry awards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <span class="strip-item">Network Strategy</span><span class="strip-sep">·</span>
+    <span class="strip-item">PMO Leadership</span><span class="strip-sep">·</span>
+    <span class="strip-item">Supplier Management</span><span class="strip-sep">·</span>
+    <span class="strip-item">Technology Roadmaps</span><span class="strip-sep">·</span>
+    <span class="strip-item">Commercial Strategy</span><span class="strip-sep">·</span>
+    <span class="strip-item">Stakeholder Engagement</span><span class="strip-sep">·</span>
+    <span class="strip-item">Core Network Engineering</span><span class="strip-sep">·</span>
+    <span class="strip-item">Budget Governance</span>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section alt" id="about">
+  <div class="wrap">
+    <div class="sec-num-row">
+      <span class="sec-num">01</span>
+      <div>
+        <div class="sec-label">About</div>
+        <h2 class="sec-title">Professional <em>Profile</em></h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>A <strong>Network Services and Telecom Strategy Professional</strong> with over a decade of experience delivering complex infrastructure programmes, commercial strategy, and technology roadmaps for leading telecoms clients across Myanmar and the wider Asia-Pacific region.</p>
+        <p>Throughout my career at <strong>Huawei Technologies</strong>, I progressed from hands-on Core Network Engineer to PMO Director — building deep expertise at the intersection of technical delivery, supplier management, and executive stakeholder engagement. I have consistently aligned infrastructure investment with long-term commercial outcomes, overseeing governance models, SLA frameworks, and cross-functional team structures.</p>
+        <p>Now based in <strong>Dublin, Ireland</strong>, I am completing an MSc in Management at the National College of Ireland and actively seeking senior roles in network strategy, PMO leadership, and telecom service management across the <strong>European market</strong>.</p>
+      </div>
+      <div class="about-side reveal d2">
+        <div class="info-card">
+          <div class="info-card-title">Contact</div>
+          <a class="contact-row" href="mailto:lamin92.lamin@gmail.com">
+            <div class="c-icon">✉️</div>lamin92.lamin@gmail.com
+          </a>
+          <a class="contact-row" href="tel:0870349049">
+            <div class="c-icon">📞</div>087 034 9049
+          </a>
+          <div class="contact-row">
+            <div class="c-icon">📍</div>Dublin, Ireland
+          </div>
+        </div>
+        <div class="qual-card">
+          <div class="qual-card-title">Qualifications</div>
+          <div class="qual-row"><div class="qdot t"></div><div><span class="qname">MSc Management</span><span class="qsub">NCI · 2025–26</span></div></div>
+          <div class="qual-row"><div class="qdot s"></div><div><span class="qname">MBA</span><span class="qsub">Univ. of Northampton · 2019–21</span></div></div>
+          <div class="qual-row"><div class="qdot s"></div><div><span class="qname">B.C.Sc (Hons)</span><span class="qsub">Computer University, Mandalay</span></div></div>
+          <div class="qual-row"><div class="qdot g"></div><div><span class="qname">PMP® Certified</span><span class="qsub">PMI · Feb 2026</span></div></div>
+          <div class="qual-row"><div class="qdot t"></div><div><span class="qname">Network Engineering</span><span class="qsub">JICA Scholarship, Japan</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="sec-num-row">
+      <span class="sec-num">02</span>
+      <div>
+        <div class="sec-label">Career</div>
+        <h2 class="sec-title">Work <em>Experience</em></h2>
+        <p class="sec-sub">Eleven years of progressive leadership at Huawei Technologies — from core network engineering to PMO Director, delivering the region's most significant telecom infrastructure programmes.</p>
+      </div>
+    </div>
+
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Oct 2022 – Jan 2025</div>
+          <div class="exp-co">Huawei Technologies</div>
+          <div class="exp-loc">Myanmar</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">PMO Director</div>
+          <ul class="exp-points">
+            <li>Directed cross-functional telecom programmes across network, IT, security, finance and supply chain, ensuring strategic alignment of services delivery.</li>
+            <li>Contributed to network services strategy development and technology roadmap planning, ensuring infrastructure investment aligned with long-term goals.</li>
+            <li>Established governance frameworks, RACI models, and reporting structures to improve operational transparency and executive decision-making.</li>
+            <li>Managed vendor and supplier performance, ensuring SLA adherence and service quality across all third-party partners.</li>
+            <li>Led automation and reporting improvements, <strong>increasing infrastructure planning accuracy by 30%</strong>.</li>
+            <li>Supported cost optimisation and budget governance in close collaboration with finance teams.</li>
+          </ul>
+          <div class="award-row">
+            <span class="aw-chip">🏆 Thailand Rep Office — Best Operation Contribution 2023</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Aug 2021 – Oct 2022</div>
+          <div class="exp-co">Huawei Technologies</div>
+          <div class="exp-loc">Myanmar</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Senior Account Manager <span class="exp-sub">(Telenor Account)</span></div>
+          <ul class="exp-points">
+            <li>Managed delivery of the <strong>$100M Telenor CDC telecom infrastructure programme</strong>, coordinating engineering, vendors and commercial stakeholders.</li>
+            <li>Worked closely with sales teams and customer leadership to align technical network solutions with business requirements.</li>
+            <li>Supported bid strategy development and solution roadmap discussions.</li>
+            <li>Improved delivery governance through milestone reviews, risk tracking, and stakeholder communications.</li>
+          </ul>
+          <div class="award-row">
+            <span class="aw-chip">🏆 Contract Quality Improvement Award 2022</span>
+            <span class="aw-chip">🏆 GTS President Award — Excellent Operation 2022</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2019 – Jul 2021</div>
+          <div class="exp-co">Huawei Technologies</div>
+          <div class="exp-loc">Myanmar</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Service Delivery Manager</div>
+          <ul class="exp-points">
+            <li>Delivered telecom infrastructure and core network transformation projects, supporting modernisation and scalability.</li>
+            <li>Implemented governance frameworks and delivery controls, <strong>improving project efficiency by 20%</strong>.</li>
+            <li>Coordinated across engineering, operations, and vendor teams to ensure service continuity and technical compliance.</li>
+            <li>Acted as escalation point for technical, operational, and supplier-related risks.</li>
+          </ul>
+          <div class="award-row">
+            <span class="aw-chip">🏆 APAC Most Recognised Expert 2021</span>
+            <span class="aw-chip">🏆 APAC Excellent Team Award 2020</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Aug 2013 – Nov 2019</div>
+          <div class="exp-co">Huawei Technologies</div>
+          <div class="exp-loc">Myanmar</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Core Network Engineer</div>
+          <ul class="exp-points">
+            <li>Delivered technical support for core network platforms (HLR/HSS, GGSN, STP) for roaming, service onboarding, and mobile service readiness.</li>
+            <li>Maintained technical knowledge bases, partner configurations, and documentation.</li>
+            <li>Worked with MNO teams to ensure seamless service enablement, testing, and troubleshooting.</li>
+          </ul>
+          <div class="award-row">
+            <span class="aw-chip">🏆 Quality Star Award 2019 — Technical Excellence</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Additional Experience Subsection -->
+    <div class="additional-sub reveal">
+      <div class="additional-label">
+        <span class="additional-label-text">Additional Experience in Ireland</span>
+      </div>
+      <div class="add-grid">
+        <div class="add-card">
+          <div class="add-card-period">Aug 2025 – Oct 2025</div>
+          <div class="add-card-role">Customer Sales Representative</div>
+          <div class="add-card-co">Big Bus Tours Dublin · Dublin, Ireland</div>
+          <p class="add-card-desc">Promoted and sold sightseeing tour packages to international tourists. Delivered product guidance, pricing support, and issue resolution in a fast-paced tourism environment, developing strong cross-cultural communication skills.</p>
+        </div>
+        <div class="add-card">
+          <div class="add-card-period">Dec 2025 – Present</div>
+          <div class="add-card-role">Customer Assistant</div>
+          <div class="add-card-co">Tesco · Dublin, Ireland</div>
+          <p class="add-card-desc">Supporting daily store operations including customer service, product assistance, and checkout support. Maintaining high service standards and collaborating with team members in a busy retail environment.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ EDUCATION ══════════ -->
+<section class="section alt" id="education">
+  <div class="wrap">
+    <div class="sec-num-row">
+      <span class="sec-num">03</span>
+      <div>
+        <div class="sec-label">Qualifications</div>
+        <h2 class="sec-title">Education &amp; <em>Certifications</em></h2>
+      </div>
+    </div>
+
+    <div class="edu-layout">
+      <!-- Degrees -->
+      <div>
+        <div class="cert-col-title">Academic Degrees</div>
+        <div class="edu-degree-list">
+          <div class="edu-card reveal d1">
+            <div class="edu-icon">🎓</div>
+            <div>
+              <div class="edu-degree">MSc Management</div>
+              <div class="edu-inst">National College of Ireland, Dublin</div>
+              <span class="edu-year">2025 – 2026</span>
+            </div>
+          </div>
+          <div class="edu-card reveal d2">
+            <div class="edu-icon">🎓</div>
+            <div>
+              <div class="edu-degree">Master of Business Administration (MBA)</div>
+              <div class="edu-inst">University of Northampton, UK</div>
+              <span class="edu-year">2019 – 2021</span>
+            </div>
+          </div>
+          <div class="edu-card reveal d3">
+            <div class="edu-icon">🎓</div>
+            <div>
+              <div class="edu-degree">Bachelor of Computer Science (Hons)</div>
+              <div class="edu-inst">Computer University, Mandalay</div>
+              <span class="edu-year">2008 – 2012</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <div class="cert-col-title">Certifications &amp; Specialist Training</div>
+        <div class="cert-list">
+          <div class="cert-card reveal d1">
+            <div class="cert-badge gold-bg">🏅</div>
+            <div>
+              <div class="cert-name">Project Management Professional (PMP®)</div>
+              <div class="cert-issuer">PMI — Project Management Institute</div>
+            </div>
+            <div class="cert-year">Feb 2026</div>
+          </div>
+          <div class="cert-card reveal d2">
+            <div class="cert-badge teal-bg">🌐</div>
+            <div>
+              <div class="cert-name">Network Engineering Course</div>
+              <div class="cert-issuer">JICA Scholarship Programme, Japan</div>
+            </div>
+            <div class="cert-year">2012–13</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="sec-num-row">
+      <span class="sec-num">04</span>
+      <div>
+        <div class="sec-label">Expertise</div>
+        <h2 class="sec-title">Skills &amp; <em>Competencies</em></h2>
+      </div>
+    </div>
+
+    <div class="skills-layout">
+      <!-- Skill pills -->
+      <div class="reveal">
+        <div class="skill-group">
+          <div class="sg-name">Network &amp; Telecom</div>
+          <div class="pill-wrap">
+            <span class="pill">Service Strategy</span>
+            <span class="pill">Technology Roadmaps</span>
+            <span class="pill">Core Network Engineering</span>
+            <span class="pill">HLR / HSS</span>
+            <span class="pill">GGSN / STP</span>
+            <span class="pill">Infrastructure Planning</span>
+            <span class="pill">Network Transformation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-name">Programme Delivery</div>
+          <div class="pill-wrap">
+            <span class="pill">PMO Leadership</span>
+            <span class="pill">PMP® Certified</span>
+            <span class="pill">RACI Frameworks</span>
+            <span class="pill">Risk Management</span>
+            <span class="pill">Milestone Governance</span>
+            <span class="pill">Budget Control</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-name">Commercial &amp; Stakeholder</div>
+          <div class="pill-wrap">
+            <span class="pill">Vendor Management</span>
+            <span class="pill">SLA / KPI</span>
+            <span class="pill">Bid Strategy</span>
+            <span class="pill">Contract Negotiation</span>
+            <span class="pill">Executive Reporting</span>
+            <span class="pill">Stakeholder Alignment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expertise matrix -->
+      <div class="reveal d2">
+        <div class="matrix-title">Core Areas of Expertise</div>
+        <div class="matrix-grid">
+          <div class="matrix-cell">
+            <div class="mc-icon">📡</div>
+            <div class="mc-label">Network Strategy</div>
+            <div class="mc-desc">Service planning, infrastructure investment &amp; tech roadmaps</div>
+          </div>
+          <div class="matrix-cell">
+            <div class="mc-icon">🏗️</div>
+            <div class="mc-label">PMO &amp; Governance</div>
+            <div class="mc-desc">Programme direction, RACI, risk &amp; reporting frameworks</div>
+          </div>
+          <div class="matrix-cell">
+            <div class="mc-icon">🤝</div>
+            <div class="mc-label">Supplier Management</div>
+            <div class="mc-desc">Vendor oversight, SLA adherence &amp; contract compliance</div>
+          </div>
+          <div class="matrix-cell">
+            <div class="mc-icon">💼</div>
+            <div class="mc-label">Commercial Strategy</div>
+            <div class="mc-desc">Bid development, cost optimisation &amp; budget governance</div>
+          </div>
+          <div class="matrix-cell">
+            <div class="mc-icon">📊</div>
+            <div class="mc-label">Executive Communication</div>
+            <div class="mc-desc">Stakeholder engagement, business cases &amp; reporting</div>
+          </div>
+          <div class="matrix-cell">
+            <div class="mc-icon">🌏</div>
+            <div class="mc-label">Global Operations</div>
+            <div class="mc-desc">Cross-cultural teams &amp; multinational programme delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AWARDS ══════════ -->
+<section class="section alt" id="awards">
+  <div class="wrap">
+    <div class="sec-num-row">
+      <span class="sec-num">05</span>
+      <div>
+        <div class="sec-label">Recognition</div>
+        <h2 class="sec-title">Awards &amp; <em>Achievements</em></h2>
+      </div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card reveal d1">
+        <div class="aw-year">2023 · Annual</div>
+        <div class="aw-title">Thailand Rep Office — Best Operation Contribution</div>
+        <div class="aw-org">Huawei Technologies · Regional Excellence</div>
+      </div>
+      <div class="award-card reveal d2">
+        <div class="aw-year">2022 · Annual</div>
+        <div class="aw-title">GTS President Award — Excellent Operation</div>
+        <div class="aw-org">Huawei Technologies · GTS Division</div>
+      </div>
+      <div class="award-card reveal d3">
+        <div class="aw-year">2022</div>
+        <div class="aw-title">Contract Quality Improvement Project Award</div>
+        <div class="aw-org">Huawei Technologies · Delivery Standards</div>
+      </div>
+      <div class="award-card reveal d1">
+        <div class="aw-year">2021 · Annual</div>
+        <div class="aw-title">Asia Pacific — Customer's Most Recognised Expert</div>
+        <div class="aw-org">Huawei Technologies · APAC Region</div>
+      </div>
+      <div class="award-card reveal d2">
+        <div class="aw-year">2020 · Annual</div>
+        <div class="aw-title">Asia Pacific Region — Excellent Team Award</div>
+        <div class="aw-org">Huawei Technologies · Outstanding Performance</div>
+      </div>
+      <div class="award-card reveal d3">
+        <div class="aw-year">2019</div>
+        <div class="aw-title">Quality Star Award — Technical Excellence</div>
+        <div class="aw-org">Huawei Technologies · Core Network Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-name">Ye Yint Aung (Henry)</div>
+    <div class="f-creds">PMP® · MSc · MBA · B.C.Sc</div>
+    <div class="f-note">© 2026 · Dublin, Ireland · Open to opportunities</div>
+  </div>
+</footer>
+
+<script>
+  /* Nav scroll shadow */
+  const nav = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  /* Hamburger */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+  });
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+  }
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .exp-item').forEach(el => io.observe(el));
+
+  /* Counter */
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.target;
+      let cur = 0;
+      const step = target / 50;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.round(cur);
+        if (cur >= target) clearInterval(t);
+      }, 22);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(c => cio.observe(c));
+</script>
+</body>
+</html>
